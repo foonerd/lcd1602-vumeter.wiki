@@ -55,9 +55,17 @@ The plugin is installed but turned off: the service still runs and waits ninety 
 
 The daemon reads the player's time zone at start; a time zone changed in Volumio's settings is read at the next start of the service (`sudo systemctl restart lcd1602-vumeter`) or at the next boot.
 
-## After a plugin update
+## Installing a newer version
 
-Volumio replaces the plugin folder whole. The settings stay (they live under `/data/configuration`); the service unit and the sudo rule are written again by the installer. If the display stays dark after an update, `sudo systemctl status lcd1602-vumeter` says why.
+`volumio plugin install` refuses a plugin that is installed already ("Plugin lcd1602_vumeter already exists"). A newer zip goes in with `volumio plugin update`, from a fresh folder as the install did, the zip outside it:
+
+```sh
+mkdir lcd1602_vumeter && cd lcd1602_vumeter
+miniunzip ../lcd1602_vumeter-<version>.zip
+volumio plugin update
+```
+
+It replaces the plugin's folder, runs the installer again and keeps the settings; the running plugin and display service go on with the old version until the player restarts, so restart it afterwards. Once the plugin is in the store, updates come through the Plugins page.
 
 ## Command line
 

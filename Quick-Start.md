@@ -8,13 +8,32 @@ Power the module from the Pi's 3.3 V or 5 V pin (the Waveshare modules take eith
 
 ## 2. Install the plugin
 
-Download the zip from the [releases](https://github.com/foonerd/lcd1602-vumeter/releases) and install it from Volumio's Plugins page (the Upload button), then turn it on. The installer checks the I2C bus, the `i2c` group and the `i2c-dev` module, writes the display service and a sudo rule for the plugin, and asks for a restart where the boot configuration changed.
+Until the plugin is in Volumio's store, it goes in by hand from the command line. Download the plugin zip, `lcd1602_vumeter-<version>.zip`, from the [releases page](https://github.com/foonerd/lcd1602-vumeter/releases) and copy it to the player's home directory, with `scp` or a USB stick:
+
+```sh
+scp lcd1602_vumeter-<version>.zip volumio@volumio.local:
+```
+
+Then, on the player, as the `volumio` user. The zip stays outside the folder it is unpacked into:
+
+```sh
+ssh volumio@volumio.local
+mkdir lcd1602_vumeter && cd lcd1602_vumeter
+miniunzip ../lcd1602_vumeter-<version>.zip
+volumio plugin install
+```
+
+Answer yes to Volumio's warning about plugins installed by hand. `volumio plugin install` compresses the folder it is run in and hands the result to the player's plugin manager, which unpacks it under `/data/plugins/system_hardware/lcd1602_vumeter` and runs its installer: it checks the I2C bus, the `i2c` group and the `i2c-dev` module, writes the display service and the plugin's sudo rule, and enables the service. A second zip inside the folder makes the hand-over fail with `mv: target '/tmp/plugins/lcd1602_vumeter.zip': No such file or directory`, which is why the zip is unpacked from the parent directory.
+
+Afterwards the folder in the home directory can go: `cd && rm -r lcd1602_vumeter`.
+
+Once the plugin has been through field testing and Volumio's review, it will be in the store under Plugins, and this step becomes one press of Install there.
 
 <p align="center"><img src="images/boot.svg" width="420" alt="Volumio / booting..."> <img src="images/ready.svg" width="420" alt="Volumio / ready"></p>
 
-## 3. Restart once
+## 3. Turn it on, restart once
 
-The audio tap joins the player's output chain when Volumio builds it at start, so the first start after the install shows the player's state but no levels; the plugin says so and offers the restart. After it, play something: the bars move.
+In Volumio, open Settings, Plugins, Installed Plugins, and turn LCD1602 VU Meter on. The audio tap joins the player's output chain when Volumio builds it at start, so the first start after the install shows the player's state but no levels; the plugin says so and offers the restart. After it, play something: the bars move.
 
 <p align="center"><img src="images/bars-blocks.svg" width="520" alt="The bars"></p>
 
