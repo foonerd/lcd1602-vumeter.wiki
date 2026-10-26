@@ -40,6 +40,8 @@ What the display shows while nothing plays.
 
 | Setting | Values | What it does |
 | --- | --- | --- |
+| Pause goes to standby | on | Volumio's play button pauses rather than stops, so a paused player is the usual resting state. On, a pause is treated as a stop after the seconds below: the standby rows and the standby colour, then the backlight off after the seconds at the end of this table, all counted from the pause. Off, the pause message (or the still bars, with the messages off) stays until the player stops or plays. |
+| Standby after a pause | 0 (at once) to 3600 s | 0 shows standby the moment the player pauses; a few seconds show the *Paused* message first. Playing again brings the bars back at once. |
 | Layout | Two rows · Large clock | Two rows, each chosen below, or the time in large digits across both rows. |
 | First row, Second row | Text · Clock · Date · Blank | |
 | Text | up to 16 characters a row, rows separated by `\|` | For rows set to Text. |
@@ -58,7 +60,7 @@ What the display says at the player's moments. Two rows each, separated by `|`, 
 | Show messages | on | Off: standby while booting, the bars while paused, a cleared glass when the system goes down. |
 | Booting | `Volumio\|booting...` | From the display service's start, before Volumio is up, until the plugin says ready. |
 | Ready | `Volumio\|ready` | For two and a half seconds once the plugin has started. |
-| Paused | `Paused\|waiting on music` | While the player is paused, with the pause mark. |
+| Paused | `Paused\|waiting on music` | While the player is paused, with the pause mark, for the seconds set under [Standby](#standby) (none by default: standby comes at once). |
 | Shutting down | `Volumio\|shutting down` | When Volumio shuts the player down, and when the system is powered off any other way; stays on the glass until the power goes. |
 | Restarting | `Volumio\|restarting` | When Volumio or the system restarts. |
 
