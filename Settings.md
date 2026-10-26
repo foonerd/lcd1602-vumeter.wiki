@@ -1,5 +1,7 @@
 # Settings
 
+The page follows the player's language (Settings, Appearance) in English, German, French, Italian, Dutch, Spanish, Polish, Japanese and Chinese; any other language shows English. The glass itself is not translated: the message texts are yours to write, 16 characters a row, and the HD44780 character set has no accented letters, so keep them to plain ASCII.
+
 The plugin's page under Plugins, Installed, LCD1602 VU Meter. Five sections, each with its own Save. A save reaches the running display within two seconds; only a change of bus, controller or address opens the display anew, and only a change of bus writes the boot configuration and asks for a restart.
 
 ## Connection
