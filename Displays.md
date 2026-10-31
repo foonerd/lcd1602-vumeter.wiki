@@ -36,4 +36,4 @@ A controller has eight user glyph slots. The bars use five for the style's cells
 
 ## Verified and described
 
-The AiP31068 with the PCA9633 (Waveshare LCD1602 RGB) is the module this plugin is developed against. The PCF8574 backpack follows the layout every Arduino and Python library uses. The ST7032, US2066 and WS0010 start-ups are written from their data sheets and the reference libraries; a report from a module in hand, working or not, is welcome as an issue.
+Verified on a player: the AiP31068 with the PCA9633 (Waveshare LCD1602 RGB), the module this plugin is developed against; and the HD44780 on a PCF8574 (the Freenove 1602IIC, an integrated module without a contrast trimmer, at 0x27, which needs 5 V). The PCF8574 backpack follows the layout every Arduino and Python library uses. The ST7032, US2066 and WS0010 start-ups are written from their data sheets and the reference libraries; a report from a module in hand, working or not, is welcome as an issue.

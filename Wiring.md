@@ -7,7 +7,7 @@ Every supported module hangs on I2C: four wires. The Waveshare LCD1602 I2C and R
 ```mermaid
 flowchart LR
     subgraph Pi["Raspberry Pi 40-pin header"]
-        P1["pin 1 · 3V3"]
+        P2["pin 2 · 5V"]
         P3["pin 3 · GPIO 2 · SDA1"]
         P5["pin 5 · GPIO 3 · SCL1"]
         P6["pin 6 · GND"]
@@ -18,7 +18,7 @@ flowchart LR
         SCL
         GND
     end
-    P1 --- VCC
+    P2 --- VCC
     P3 --- SDA
     P5 --- SCL
     P6 --- GND
@@ -26,12 +26,14 @@ flowchart LR
 
 | Module pin | Raspberry Pi | BCM | Header pin |
 | --- | --- | --- | --- |
-| VCC | 3.3 V (or 5 V, pin 2 or 4, where the module takes it) | | 1 |
+| VCC | 5 V (pin 2 or 4). 3.3 V (pin 1) only for a module whose own sheet says it runs at 3.3 V, the Waveshare among them. | | 2 |
 | GND | GND | | 6 |
 | SDA | SDA1 | GPIO 2 | 3 |
 | SCL | SCL1 | GPIO 3 | 5 |
 
-The Waveshare modules run at 3.3 V or 5 V and hold their own pull-ups; a bare PCF8574 backpack module wants 5 V for a readable contrast, and its I2C lines then sit at 5 V through the backpack's pull-ups. The Pi's SDA1 and SCL1 have 1.8 kΩ pull-ups to 3.3 V on the board; a 5 V backpack is common practice on the Pi and the Waveshare wiki shows it, but the strictly correct wiring for a 5 V module is a level shifter on SDA and SCL.
+**5 V is the safe choice.** A character LCD's contrast comes from the voltage between VDD and V0, and every HD44780-class module sets V0 for a 5 V supply: by a trimmer on a backpack, by a fixed resistor on an integrated module without one (the Freenove 1602IIC, for one). Fed 3.3 V such a module lights its backlight and shows nothing, or a flicker, whatever is written to it; it is not a software fault. The Waveshare LCD1602 I2C and RGB modules carry their own supply circuit and run at either voltage.
+
+At 5 V the module's I2C pull-ups lift SDA and SCL to 5 V against the Pi's 1.8 kΩ pull-ups to 3.3 V. This is common practice on the Pi and what Freenove's and Waveshare's own guides show; the strictly correct wiring for a 5 V module is a level shifter on SDA and SCL.
 
 Volumio's own boot configuration enables this bus (`dtparam=i2c_arm=on`); nothing to write.
 
@@ -56,6 +58,7 @@ The plugin removes its lines when it is uninstalled.
 | Grove LCD RGB Backlight v5 | AiP31068 | 0x3E, RGB at 0x30 | RGB |
 | DFRobot Gravity RGB LCD1602 | AiP31068 | 0x3E, RGB at 0x60, 0x6B or 0x2D by revision | RGB |
 | A 1602 on a PCF8574 backpack | HD44780 behind the expander | 0x27 (PCF8574) or 0x3F (PCF8574A); 0x20 to 0x27 and 0x38 to 0x3F by jumpers | On or off, through the backpack's pin |
+| Freenove 1602IIC (FNK0079 kit) | HD44780 behind an integrated PCF8574, no contrast trimmer | 0x27 (PCF8574T) or 0x3F (PCF8574AT) | On or off, through the expander's pin |
 | Winstar WEH001602 OLED on a backpack | WS0010 behind the expander | as the backpack | None (OLED) |
 | Winstar WEO/WEA, Newhaven NHD-0216CW OLED | US2066 | 0x3C or 0x3D | None (OLED) |
 | Midas MCCOG21605, Newhaven NHD-C0216CiZ | ST7032i | 0x3E | Fixed |

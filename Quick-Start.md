@@ -4,7 +4,7 @@ Four wires, one zip, a restart.
 
 ## 1. Wire the display
 
-Power the module from the Pi's 3.3 V or 5 V pin (the Waveshare modules take either), GND to GND, SDA to GPIO 2 (header pin 3), SCL to GPIO 3 (header pin 5). The [[Wiring]] page has the diagram and the other buses.
+Power the module from the Pi's 5 V pin (pin 2; the Waveshare modules take 3.3 V as well, a backpack or an integrated module without a contrast trimmer does not), GND to GND, SDA to GPIO 2 (header pin 3), SCL to GPIO 3 (header pin 5). The [[Wiring]] page has the diagram and the other buses.
 
 ## 2. Install the plugin
 

@@ -4,11 +4,13 @@ In order of likelihood. The display service's lines are in the journal: `sudo jo
 
 ## Nothing on the glass, no backlight
 
-Power. VCC and GND first; a Waveshare module takes 3.3 V or 5 V, a backpack module wants 5 V. A module whose backlight is on but shows nothing is a different case, below.
+Power. VCC and GND first; see [[Wiring]] for the pin.
 
-## The backlight is on, the glass is blank
+## The backlight is on, the glass is blank or flickers
 
-The daemon cannot reach the controller. Press Detect on the connection section, or on the player:
+Supply first: a module fed 3.3 V that wants 5 V (every backpack, every integrated module without a contrast trimmer, the Freenove 1602IIC among them) lights its backlight and shows nothing, or a flicker, however correct the writes; move VCC to a 5 V pin. Only the Waveshare modules, and others whose sheet says so, run at 3.3 V.
+
+With the supply right, the daemon may not be reaching the controller. Press Detect on the connection section, or on the player:
 
 ```sh
 sudo i2cdetect -y 1
@@ -18,7 +20,7 @@ sudo i2cdetect -y 1
 | --- | --- |
 | Nothing at all | SDA and SCL swapped, or on the wrong pins, or the bus is not the one set. `ls /dev/i2c-*` lists the buses the kernel has. |
 | `3e` | An AiP31068 or ST7032 module. Automatic takes it for an AiP31068; an ST7032 has to be chosen. |
-| `27` or `3f` | A backpack. Found automatically; if the glass stays blank, turn the contrast trimmer on the backpack's back. |
+| `27` or `3f` | A backpack, or an integrated module like the Freenove 1602IIC. Found automatically. If the glass stays blank at 5 V, turn the contrast trimmer on the back, where there is one. |
 | `3c` or `3d` | A US2066 OLED. Found automatically. |
 | Another address | A backpack with its address jumpers set: choose the address on the settings page. |
 
